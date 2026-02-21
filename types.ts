@@ -2,7 +2,8 @@
 export enum GameType {
   NONE = 'NONE',
   CHESS = 'CHESS',
-  DOMINOES = 'DOMINOES'
+  DOMINOES = 'DOMINOES',
+  MATCH3 = 'MATCH3'
 }
 
 export interface Player {
@@ -65,4 +66,46 @@ export interface DominoGameState {
   leftEndValue: number | null;
   rightEndValue: number | null;
   log: string[];
+}
+
+// --- Match-3 ---
+export type Match3TileType = 'red' | 'green' | 'blue' | 'yellow' | 'purple' | 'orange';
+
+export interface Match3Tile {
+  id: number;
+  type: Match3TileType;
+  special?: 'bomb' | 'rocket';
+}
+
+export type Match3BoardState = (Match3Tile | null)[][];
+
+export enum Match3GoalType {
+  SCORE = 'SCORE',
+  CLEAR_JELLY = 'CLEAR_JELLY',
+  COLLECT_ITEMS = 'COLLECT_ITEMS',
+}
+
+export interface Match3LevelGoal {
+  type: Match3GoalType;
+  target: number;
+  itemType?: Match3TileType; // For COLLECT_ITEMS
+}
+
+export interface Match3Level {
+  level: number;
+  rows: number;
+  cols: number;
+  moves: number;
+  goals: Match3LevelGoal[];
+  obstacles?: { position: [number, number]; type: 'block' }[];
+}
+
+export interface Match3GameState {
+  level: Match3Level;
+  board: Match3BoardState;
+  movesLeft: number;
+  score: number;
+  goalsProgress: { [key: string]: number };
+  isWon: boolean;
+  isLost: boolean;
 }

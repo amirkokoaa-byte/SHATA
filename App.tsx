@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { GameType, Player } from './types';
 import { ChessBoard } from './components/ChessBoard';
 import { DominoTable } from './components/DominoTable';
+import { Match3Board } from './components/Match3Board';
 import { Button } from './components/Button';
 import { Lobby } from './components/Lobby';
 import { ChatWindow } from './components/ChatWindow';
@@ -69,7 +70,9 @@ const App: React.FC = () => {
 
   const handleCreateRoom = (name: string, selectedGameType: GameType) => {
     setPlayerName(name);
-    const game = selectedGameType === GameType.CHESS ? 'chess' : 'dominoes';
+    let game: 'chess' | 'dominoes' | 'match3' = 'chess';
+    if (selectedGameType === GameType.DOMINOES) game = 'dominoes';
+    if (selectedGameType === GameType.MATCH3) game = 'match3';
     socket.current?.emit('createRoom', { playerName: name, gameType: game });
     setGameType(selectedGameType);
   };
@@ -94,6 +97,8 @@ const App: React.FC = () => {
         return <ChessBoard />;
       case GameType.DOMINOES:
         return <DominoTable />;
+      case GameType.MATCH3:
+        return <Match3Board />;
       default:
         return <Lobby onCreate={handleCreateRoom} onJoin={handleJoinRoom} />; 
     }

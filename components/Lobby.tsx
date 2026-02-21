@@ -47,6 +47,7 @@ export const Lobby: React.FC<LobbyProps> = ({ onJoin, onCreate }) => {
                 <div className='grid grid-cols-2 gap-3'>
                     <Button onClick={() => handleCreateRoom(GameType.CHESS)} variant='primary' className='w-full'>شطرنج</Button>
                     <Button onClick={() => handleCreateRoom(GameType.DOMINOES)} variant='primary' className='w-full'>دومينو</Button>
+                    <Button onClick={() => handleCreateRoom(GameType.MATCH3)} variant='primary' className='w-full col-span-2'>لعبة المطابقة</Button>
                 </div>
                 <Button onClick={() => setShowGameSelector(false)} variant='secondary' className='w-full text-xs'>رجوع</Button>
             </div>
