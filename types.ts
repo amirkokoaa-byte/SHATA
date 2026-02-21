@@ -5,6 +5,11 @@ export enum GameType {
   DOMINOES = 'DOMINOES'
 }
 
+export interface Player {
+  id: string;
+  name: string;
+}
+
 // --- Chess ---
 export type ChessPieceType = 'p' | 'n' | 'b' | 'r' | 'q' | 'k';
 export type ChessColor = 'w' | 'b';
