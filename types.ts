@@ -71,10 +71,12 @@ export interface DominoGameState {
 // --- Match-3 ---
 export type Match3TileType = 'red' | 'green' | 'blue' | 'yellow' | 'purple' | 'orange';
 
+export type Match3AssetTheme = 'candy' | 'fruit' | 'jewel';
+
 export interface Match3Tile {
   id: number;
   type: Match3TileType;
-  special?: 'bomb' | 'rocket';
+  special?: 'bomb' | 'color_bomb';
 }
 
 export type Match3BoardState = (Match3Tile | null)[][];
